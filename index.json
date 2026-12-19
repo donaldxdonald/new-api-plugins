@@ -7,8 +7,8 @@
       "name": "Cloudflare AI",
       "icon": "text:CF",
       "description": {
-        "en": "OpenAI-compatible chat with custom model names, FLUX images, MiniMax H3 videos and Clef typed decisions",
-        "zh": "支持自定义模型名称的 OpenAI 兼容对话、FLUX 图片、MiniMax H3 视频和 Clef 结构化判断"
+        "en": "OpenAI-compatible chat with custom model names, FLUX 1 and FLUX 2 images, MiniMax H3 videos and Clef typed decisions",
+        "zh": "支持自定义模型名称的 OpenAI 兼容对话、FLUX 1 与 FLUX 2 图片、MiniMax H3 视频和 Clef 结构化判断"
       },
       "routes": [
         {
@@ -44,7 +44,8 @@
         {
           "name": "openai_image",
           "models": [
-            "@cf/black-forest-labs/flux-1-schnell"
+            "@cf/black-forest-labs/flux-1-schnell",
+            "@cf/black-forest-labs/flux-2-klein-9b"
           ]
         },
         {
@@ -85,6 +86,35 @@
               "facts": {
                 "image_count": 1,
                 "steps": 4
+              }
+            }
+          ]
+        },
+        {
+          "models": [
+            "@cf/black-forest-labs/flux-2-klein-9b"
+          ],
+          "schema": {
+            "output_megapixels": {
+              "type": "number",
+              "unit": "credit",
+              "description": {
+                "en": "Output megapixels (1024 x 1024 = 1 MP)",
+                "zh": "输出百万像素（1024 x 1024 = 1 MP）"
+              }
+            }
+          },
+          "examples": [
+            {
+              "label": "1024x768 (0.75 MP)",
+              "facts": {
+                "output_megapixels": 0.75
+              }
+            },
+            {
+              "label": "1024x1024 (1 MP)",
+              "facts": {
+                "output_megapixels": 1
               }
             }
           ]
@@ -161,6 +191,7 @@
         "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
         "@cf/zai-org/glm-4.7-flash",
         "@cf/black-forest-labs/flux-1-schnell",
+        "@cf/black-forest-labs/flux-2-klein-9b",
         "minimax/h3",
         "@cf/cloudflare/clef",
         "@cf/cloudflare/clef-flash",
@@ -170,8 +201,36 @@
       "task": true,
       "provider": true,
       "transform": false,
-      "latest": "0.7.2",
+      "latest": "0.8.0",
       "versions": [
+        {
+          "version": "0.8.0",
+          "path": "plugins/tasks/donaldxdonald_cloudflare-ai/0.8.0/plugin.js",
+          "sha256": "14af227aca840c7c4bc42d76bb220254909529ad888948c9307b67c769887a1f",
+          "minApiVersion": 1,
+          "kind": "task",
+          "auth": "api_key",
+          "readme": {
+            "path": "plugins/tasks/donaldxdonald_cloudflare-ai/0.8.0/README.md",
+            "sha256": "f7bd26781f1156e9e2863fcc43c7d950d086763fc79aef7f901b3ccec7f3ea9e",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/donaldxdonald_cloudflare-ai/0.8.0/README.zh-CN.md",
+                "sha256": "5ab1408e64a9ae7ca1e4a2fff32c7c5138c2db61aab7f150ce5775ade3bff665"
+              }
+            }
+          },
+          "changelog": {
+            "path": "plugins/tasks/donaldxdonald_cloudflare-ai/0.8.0/CHANGELOG.md",
+            "sha256": "7cf2845bfc14cf5140d84cb8b8e0f5e7fe520089666b3600d90a102e77f08e92",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/donaldxdonald_cloudflare-ai/0.8.0/CHANGELOG.zh-CN.md",
+                "sha256": "c9431eb2fb3194dec66cbf1f30e06d7ea66da26604a0eb1a85d2a3ea62744552"
+              }
+            }
+          }
+        },
         {
           "version": "0.7.2",
           "path": "plugins/tasks/donaldxdonald_cloudflare-ai/0.7.2/plugin.js",
