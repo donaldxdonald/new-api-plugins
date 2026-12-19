@@ -8,9 +8,9 @@ Donald Mok 维护的 New API 任务插件市场，目前收录 Cloudflare AI 扩
 
 | 插件 | 当前版本 | 支持范围 | 配置 |
 | --- | --- | --- | --- |
-| Cloudflare AI | `0.7.2` | 支持自定义模型名的聊天、FLUX 图片、MiniMax H3 视频、Clef 结构化判断 | [使用说明](docs/cloudflare-ai.md) |
+| Cloudflare AI | `0.8.0` | 支持自定义模型名的聊天、FLUX 1 与 FLUX 2 图片、MiniMax H3 视频、Clef 结构化判断 | [使用说明](docs/cloudflare-ai.md) |
 
-Cloudflare AI `0.7.2` 的 OpenAI 兼容聊天接口接受渠道中配置的任意模型名称。插件 key 为 `donaldxdonald_cloudflare-ai`。
+Cloudflare AI `0.8.0` 的 OpenAI 兼容聊天接口接受渠道中配置的任意模型名称。插件 key 为 `donaldxdonald_cloudflare-ai`。
 
 社区或第三方市场源要求 key 以作者 GitHub 名加下划线开头，例如 `donaldxdonald_cloudflare-ai`；官方市场源没有这一限制。从本市场安装后，需把 Task Plugin 渠道重新绑定到新 key。
 
@@ -27,22 +27,24 @@ https://raw.githubusercontent.com/YOUR_GITHUB_OWNER/YOUR_REPOSITORY/main/index.j
 选择该源，安装并激活 Cloudflare AI。也可以在上传弹窗中直接使用插件地址：
 
 ```text
-https://raw.githubusercontent.com/YOUR_GITHUB_OWNER/YOUR_REPOSITORY/main/plugins/tasks/donaldxdonald_cloudflare-ai/0.7.2/plugin.js
+https://raw.githubusercontent.com/YOUR_GITHUB_OWNER/YOUR_REPOSITORY/main/plugins/tasks/donaldxdonald_cloudflare-ai/0.8.0/plugin.js
 ```
 
 其他 HTTPS 静态托管也可以使用。保留仓库目录结构，并允许 CORS，因为管理员的浏览器会直接读取索引和源码。不要只上传 `index.json`。
 
-安装时，New API 会核对源码 SHA-256、编译插件并检查路由冲突。Cloudflare AI `0.7.2` 需要 `v1.0.0-rc.51` 或更新版本。索引里的 `minApiVersion: 1` 指插件 API 版本，不是 New API 发布版本。
+安装时，New API 会核对源码 SHA-256、编译插件并检查路由冲突。Cloudflare AI `0.8.0` 使用 FLUX 2 文生图以及接收大于 1 MiB 的即时图片响应时需要 `v1.0.0-rc.52` 或更新版本。索引里的 `minApiVersion: 1` 指插件 API 版本，不是 New API 发布版本。
 
 ## 目录
 
 ```text
-plugins/tasks/donaldxdonald_cloudflare-ai/0.7.2/
+plugins/tasks/donaldxdonald_cloudflare-ai/0.8.0/
   plugin.js
   README.md
   README.zh-CN.md
   CHANGELOG.md
   CHANGELOG.zh-CN.md
+scripts/
+  sync-cloudflare-image-meta.mjs
 docs/
   cloudflare-ai.md
   marketplace.md
@@ -83,6 +85,7 @@ go run . check ../..
 ## 维护
 
 - 修复或新增功能时，创建 `plugins/tasks/<key>/<version>/plugin.js`，修改 `meta.version`，并添加英文 `README.md` 和 `CHANGELOG.md`。
+- 图片能力集中在 `plugin.js` 的 `IMAGE_CAPABILITY_LIST` 和 `IMAGE_USAGE_PROFILES`；修改后运行 `node scripts/sync-cloudflare-image-meta.mjs` 同步静态元数据，并用 `--check` 校验。
 - 中文更新记录放在 `CHANGELOG.zh-CN.md`，由英文文件的 `translations` 字段声明。中文使用说明为 `README.zh-CN.md`，由英文 `README.md` 的 `translations` 声明。
 - 提交新版本及更新记录时，一并提交重新生成的 `index.json`。
 - 不提交 token、账号凭据、真实渠道配置或推理日志。
